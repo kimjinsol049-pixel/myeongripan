@@ -29,7 +29,12 @@
     '좋으면 얼굴에 다 나타나고, 재미있는 일이 생기면 가장 먼저 알리고 싶어 한다',
     '말보다 행동이 빠르고, 상대가 지나가듯 한 말을 기억했다가 사 온다',
     '약속 시간보다 늘 먼저 도착하고, 서운한 것은 한참 뒤에야 말한다',
-    '마음을 여는 데 오래 걸리고, 한번 열면 닫는 법을 모른다'
+    '마음을 여는 데 오래 걸리고, 한번 열면 닫는 법을 모른다',
+    '나란히 걷는 것을 좋아하고, 상대가 기대면 말없이 어깨를 낮춘다',
+    '웃기려고 애쓰다가 정작 중요한 말은 농담처럼 해 버린다',
+    '둘이 갈 곳을 미리 다녀와 보고, 처음 온 척한다',
+    '질투를 숨기지 못하고, 숨긴 줄 안다',
+    '편지를 쓰고 부치지 않는다. 서랍 한 칸이 그런 편지로 차 있다'
   ];
 
   var MEET = [
@@ -692,7 +697,7 @@
     return list.map(function (R) {
       var p = R.pillars, c = R.godCount;
       var j = [p[1].branchGod, p[1].stemGod, p[2].branchGod, p[0].stemGod].map(function (g) { return GODS.indexOf(g); }).concat([0, 1, 2, 3, 4, 5, 6, 7, 8, 9]);
-      var w = [top(R)].concat([0, 1, 2, 3, 4].sort(function (a, b) { return c[GRP[b]] - c[GRP[a]]; }));
+      var w = [top(R)].concat([0, 1, 2, 3, 4].sort(function (a, b) { return c[GRP[b]] - c[GRP[a]]; }), [5 + top(R), 5, 6, 7, 8, 9]);
       return { name: nm(R), job: JOB[pick(j, uj)], way: WAY[pick(w, uw)] };
     });
   }
@@ -733,13 +738,45 @@
     var o = { A: C.a, B: C.b, X: nm(ld[0]), Y: nm(ld[1]), Q: sa >= sb ? C.a : C.b, P: sa >= sb ? C.b : C.a };
     return intro(cast([A, B])) + [MEET[m], WARM[w], PATH[p.k]].map(function (t) { return fill(t, o); }).join('\n\n') + why(p, PATHNAME);
   }
+  /* ---------- 셋 이상 ---------- */
+  function spouseEl(R) { return (R.dmEl + (R.input.gender === 'M' ? 2 : 3)) % 5; }
+  function share(R, e) { return R.scores[e] / (R.scores.reduce(function (a, b) { return a + b; }, 0) || 1); }
+  /** 먼저 드러내는 사람은 식상이 가장 많은 사람, 첫 끌림은 그 사람의 배우자 기운이 가장 센 사람, 곁에서 보는 사람은 남은 사람 가운데 궁합이 가장 높은 사람 */
+  function groupPlan(list) {
+    var A = list.slice().sort(function (x, y) { return y.godCount.식상 - x.godCount.식상 || share(y, (y.dmEl + 1) % 5) - share(x, (x.dmEl + 1) % 5); })[0], e = spouseEl(A);
+    var rest = list.filter(function (R) { return R !== A; }).sort(function (x, y) { return share(y, e) - share(x, e); });
+    var B = rest.shift(), other = rest.map(function (R) { return { R: R, c: S.compat(A, R) }; }).sort(function (x, y) { return y.c.total - x.c.total; });
+    var C = other[0].R, ab = pairPath(S.compat(A, B)), ac = pairPath(other[0].c);
+    var broken = ab.k === '이별' || ab.k === '엇갈림', turn = broken && ac.k !== '이별' && ac.k !== '엇갈림';
+    var el = ['목', '화', '토', '금', '수'][e];
+    return {
+      A: A, B: B, C: C, ab: ab, ac: ac, broken: broken, turn: turn,
+      rest: list.filter(function (R) { return R !== A && R !== B && R !== C; }),
+      why: '식상이 가장 두드러진 ' + nm(A) + '이(가) 먼저 마음을 드러낸다. ' + nm(A) + '의 배우자 기운인 ' + el + '을(를) ' + nm(B) + '이(가) 가장 세게 지녀 첫 끌림이 생긴다. 두 사람은 ' + ab.why + '. 그래서 이 사랑은 ' + PATHNAME[ab.k] + '. ' +
+        (broken ? nm(A) + '과(와) ' + nm(C) + '은(는) ' + ac.why + '. ' + (turn ? '그래서 곁에 있던 ' + nm(C) + '과(와) 새로 이어진다.' : '그래서 연인이 아니라 오래가는 친구로 남는다.')
+          : nm(C) + '은(는) 남은 사람 가운데 ' + nm(A) + '과(와) 궁합이 가장 높아 곁에서 지켜보다가 마음을 정리한다.')
+    };
+  }
+  function group(list) {
+    if (list.some(minor)) return NOTE;
+    var g = groupPlan(list), T = global.LoveGroup, used = [], all = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
+    var o = { A: nm(g.A), B: nm(g.B), C: nm(g.C), all: list.map(nm).join(', ') };
+    var acts = g.rest.slice(0, 10).map(function (R) { var t = top(R); return T.act[pick([t * 2, t * 2 + 1].concat(all), used)].replace(/\{n\}/g, nm(R)); });
+    return intro(cast(list)) + [T.open, T.pull, T.third].concat(acts, [T.path[g.ab.k], !g.broken ? T.letgo : g.turn ? T.turn : T.alone, T.end, g.ab.k === '이별' ? T.endLeft : T.endAll])
+      .map(function (t) { return fill(t, o); }).join('\n\n') + '\n\n---\n\n**사주가 정한 흐름**\n\n' + g.why;
+  }
   function brief(list) {
     if (list.some(minor)) return '[배역]\n' + list.map(function (R) { return '- ' + nm(R); }).join('\n') + '\n- 만 19세 미만이 있다. 사랑 이야기를 쓰지 말고 우정이나 가족의 이야기로 쓴다.';
+    if (list.length > 2) {
+      var g = groupPlan(list);
+      return ['[사랑 이야기 배역]'].concat(cast(list).map(function (c) { return '- ' + c.name + ': ' + c.job + ' / 사랑할 때는 ' + c.way; }),
+        '- 정해진 흐름: ' + global.Rules.josa(g.why), '- 이 흐름과 결말을 바꾸지 마라. 연인이 되는 것은 이 흐름에 적힌 관계뿐이고, 나머지 사람은 저마다 한 장면씩 그 사랑에 영향을 준다. 소설이 끝나면 "---" 다음에 "**사주가 정한 흐름**"을 쓰고 근거를 세 문장으로 밝힌다. 사주 용어는 그 부분에만 쓴다.').join('\n');
+    }
     var p = list.length === 2 ? pairPath(S.compat(list[0], list[1])) : soloPath(list[0]);
     var out = ['[사랑 이야기 배역]'].concat(cast(list).map(function (c) { return '- ' + c.name + ': ' + c.job + ' / 사랑할 때는 ' + c.way; }));
     if (list.length === 1) { var L = lover(list[0]); out.push('- 상대 ' + L[0] + ': ' + L[1]); }
     out.push('- 정해진 흐름: ' + (list.length === 2 ? PATHNAME : SNAME)[p.k] + ' (근거: ' + p.why + '). 이 흐름과 결말을 바꾸지 마라. 소설이 끝나면 "---" 다음에 "**사주가 정한 흐름**"을 쓰고 근거를 두 문장으로 밝힌다. 사주 용어는 그 부분에만 쓴다.');
     return out.join('\n');
   }
-  global.LoveStory = { solo: solo, pair: pair, castBrief: brief, pairPath: pairPath, soloPath: soloPath, minor: minor };
+  global.LoveStory = { solo: solo, pair: pair, group: group, groupPlan: groupPlan, castBrief: brief, pairPath: pairPath, soloPath: soloPath, minor: minor };
 })(typeof window !== 'undefined' ? window : this);

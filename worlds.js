@@ -184,6 +184,7 @@
     return (rest.length ? rest : list.slice()).sort(function (x, y) { return (y.godCount.관성 * 10 + y.strength.pct / 10) - (x.godCount.관성 * 10 + x.strength.pct / 10); })[0];
   }
   function group(list, G, w) {
+    if (w === 'love') return global.LoveStory.group(list);
     if (w === 'past') return global.PastStory.group(list, G, nm(leaderOf(list, G)));
     var P = global.PairStory[w], T = P.group, C = castAll(list, w), L = nm(leaderOf(list, G));
     return novel(C, w, [T.open, T.mid].concat(C.people.map(function (c) { return act(P, c); }), [global.LongScene.group[w], T.after, T.end[G.avg >= 55 ? 0 : 1]]),
