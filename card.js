@@ -442,6 +442,8 @@
     head('좋은 달 · 조심할 달');
     li('좋은 달 — ' + N.best.map(mon).join(', '));
     li('조심할 달 — ' + N.care.map(mon).join(', '));
+    head('달별 풀이');
+    N.months.forEach(function (m) { li(m.m + ' ' + m.gz + ' — ' + m.text); });
     return out;
   }
 

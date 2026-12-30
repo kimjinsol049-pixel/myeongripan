@@ -103,6 +103,11 @@
      개인
      ============================================================ */
   var SOLO = {};
+  SOLO.newyear = function (R) {
+    var N = global.NewYear.of(R);
+    return '**' + N.year + '년 ' + N.gz + '**\n' + N.tone + '\n\n**가장 우세한 운 — ' + N.top.title + '**\n' + N.top.lines.join(' ') +
+      '\n\n**가장 챙겨야 할 운 — ' + N.low.title + '**\n' + N.low.lines.join(' ');
+  };
 
   SOLO.overall = function (R) {
     var n = nm(R), st = R.strength, top = topGroup(R), zero = zeroGroups(R), cur = currentDaewoon(R);

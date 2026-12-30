@@ -684,6 +684,8 @@ body.locked { overflow: hidden; }
 .pz .ny-top b { color: var(--gold); }
 .pz .gauge { margin: 0 0 10px; }
 .ny-signs { margin-top: 12px; }
+#newyear .pz li { margin-bottom: 8px; line-height: 1.7; }
+#newyear dd .mono { font-size: 11.5px; color: var(--fg-3); }
 .pz .ny-care { margin: 18px 0 0; }
 .pz-months.bad .mchip { border-color: color-mix(in srgb, var(--bad) 40%, var(--line)); background: color-mix(in srgb, var(--bad) 7%, transparent); }
 .pz-months.bad .mchip b { color: var(--bad); }

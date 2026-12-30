@@ -1256,7 +1256,7 @@
       personaHTML(R, null) + '</section>');
 
     h.push('<section class="block"><div class="sec-head"><h2>해석</h2>' +
-      '<span class="note">총평 · 심리 · 재물 · 금전 · 사업 · 직업 · 인연 · 연애결혼 · 전생 10개 항목</span></div>' +
+      '<span class="note">신년운세 · 총평 · 심리 · 재물 · 금전 · 사업 · 직업 · 인연 · 연애결혼 · 전생 11개 항목</span></div>' +
       '<div class="row-actions" style="margin-top:0">' +
       '<button class="btn" id="gen">' + (hasAll ? '해석 다시 생성' : '해석 생성하기') + '</button>' +
       '<button class="btn ghost" id="share">링크 공유</button>' +
@@ -1765,7 +1765,10 @@
       }).join('') +
       '<div class="pz pz-wide"><h4>좋은 달</h4><div class="pz-months">' + N.best.map(chip).join('') + '</div>' +
       '<h4 class="ny-care">조심할 달</h4><div class="pz-months bad">' + N.care.map(chip).join('') + '</div>' +
-      '<p class="pz-tip">달은 절기 기준이라 매달 4~8일쯤 바뀝니다. 점수는 이 사주 안에서 견주어 본 값입니다. 재미로 보세요.</p></div>' +
+      '<h4 class="ny-care">달별 풀이</h4><dl class="pz-look">' + N.months.map(function (m) {
+        return '<dt>' + esc(m.m) + ' ' + esc(m.gz) + '</dt><dd>' + esc(m.text) + ' <span class="mono">' + esc(m.tags.join(', ')) + '</span></dd>';
+      }).join('') + '</dl>' +
+      '<p class="pz-tip">달은 절기 기준이라 매달 4~8일쯤 바뀝니다.</p></div>' +
       '</div></section>';
   }
 
