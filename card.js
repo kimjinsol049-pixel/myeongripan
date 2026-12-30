@@ -326,6 +326,7 @@
     String(md || '').split('\n').forEach(function (raw) {
       var L = raw.trim();
       if (!L) { parts.push({ t: 'gap', h: 10 }); return; }
+      if (/^(---|___|\*\*\*)$/.test(L)) { parts.push({ t: 'rule' }); return; }
       var mHead = L.match(/^\*\*(.+?)\*\*$/);
       if (mHead) { parts.push({ t: 'gap', h: 8 }, { t: 'p', s: mHead[1], bold: true, size: 25, lh: 38, after: 4 }); return; }
       if (/^[-*]\s+/.test(L)) { parts.push({ t: 'p', s: L.replace(/^[-*]\s+/, '').replace(/\*\*/g, ''), bullet: true, size: 24, lh: 38, after: 4 }); return; }
