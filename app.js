@@ -204,7 +204,7 @@
   /* ---------- 해석 공급자 (ai.js) · 규칙 판정 (rules.js) ---------- */
   var AIP = window.AI, RU = window.Rules, GL = window.Glossary, Card = window.Card;
   // claude.ai 에 올린 같은 앱. 거기서는 보는 사람의 Claude 계정으로 키 없이 해석이 나온다.
-  var CLAUDE_URL = 'https://claude.ai/code/artifact/a6721853-107e-483a-b278-ca8d9cf8faa6';
+  var CLAUDE_URL = 'https://claude.ai/artifact/LLQjrmAzzCZQeVvwL6LUoH';
   var ERRCOPY = {
     not_granted: 'AI 해석이 꺼져 있습니다. 첫 화면의 "AI 해석 설정"에서 켜면 각 항목을 길게 씁니다.',
     bad_key: 'API 키가 틀렸거나 만료됐습니다. 첫 화면의 "AI 해석 설정"에서 다시 넣으세요.',
