@@ -384,7 +384,7 @@
   PAIR.p_bond = function (A, B, C) {
     var lines = ['**귀인인가 채권자인가**'];
     C.yongsin.detail.forEach(function (d) {
-      lines.push(d.who + '의 용신 ' + d.need + '을(를) 상대가 ' + d.have + '% 갖고 있다. ' + (d.have >= 30 ? '상대는 ' + d.who + '에게 귀인이다. 옆에 있으면 기운이 산다.' : d.have <= 10 ? '상대에게서 ' + d.who + '이(가) 필요한 기운은 거의 안 나온다. 채워지는 관계가 아니다.' : '약간 채워준다. 결정적이지는 않다.') + (d.giHave >= 30 ? ' 다만 기신 ' + d.gi + '도 ' + d.giHave + '%라 오래 붙어 있으면 뺏긴다.' : ''));
+      lines.push(d.who + '의 용신 ' + d.need + '을(를) 상대가 ' + d.have + '% 갖고 있다. ' + (d.have >= 30 ? '상대는 ' + d.who + '에게 귀인이다. 옆에 있으면 기운이 산다.' : d.have <= 10 ? '상대에게서 ' + d.who + '이(가) 필요한 기운은 거의 안 나온다. 채워지는 관계가 아니다.' : '약간 채워준다. 결정적이지는 않다.') + (d.giHave >= 30 ? ' 기신 ' + d.gi + '도 ' + d.giHave + '%라 오래 붙어 있으면 뺏긴다.' : ''));
     });
     var da = C.yongsin.detail[0].score, db = C.yongsin.detail[1].score;
     lines.push(Math.abs(da - db) >= 4 ? '한쪽이 일방적으로 주는 구조다. ' + (da > db ? C.b : C.a) + '이(가) 주고 ' + (da > db ? C.a : C.b) + '이(가) 받는다. 받는 쪽이 이걸 모르면 관계가 끝난다.' : '주고받는 균형이 맞다. 오래 갈 인연의 조건은 갖췄다.');
@@ -679,7 +679,7 @@
     var A2 = {
       p_overall: '함께 여행 계획을 짜는 장면이다. ' + nm(lead(A, B, C)[0]) + '이(가) 일정표를 만들어 오고, ' + nm(lead(A, B, C)[1]) + '은(는) "좋아"라고 한다. 여행 셋째 날 ' + nm(lead(A, B, C)[1]) + '이(가) 갑자기 "나는 그냥 쉬고 싶었는데"라고 말한다. 주도하는 쪽은 그 말이 어디서 왔는지 모른다.',
       p_mind: '한 사람이 카톡에 긴 문장을 보내고, 다른 사람이 "ㅇㅇ"라고 답한다. ' + (A.dmYin === B.dmYin ? '둘 다 같은 방식으로 감정을 처리해 그게 무례하다고 느끼지 않는다. 대신 둘 다 속에 쌓아 두다 같은 날 터진다.' : '드러내는 쪽은 그 두 글자에 밤새 상처받고, 삼키는 쪽은 뭐가 문제인지 진심으로 모른다.'),
-      p_love: C.dayBranch.score >= 22 ? '피곤한 날 둘이 아무 말 없이 같은 소파에 앉아 있다. 어색하지 않다. 일지 관계가 좋은 조합은 침묵이 편하다. 이 편안함을 당연하게 여기는 순간부터 문제가 생긴다.' : '데이트가 끝나고 각자 집에 가는 길, 둘 다 "오늘 좋았는데 뭔가 피곤하다"고 느낀다. 일지가 부딛히는 조합은 끌림과 피로가 같이 온다. 같이 사는 걸 결정하기 전에 여행을 먼저 가 봐야 한다.',
+      p_love: C.dayBranch.score >= 22 ? '피곤한 날 둘이 아무 말 없이 같은 소파에 앉아 있다. 어색하지 않다. 일지 관계가 좋은 조합은 침묵이 편하다. 이 편안함을 당연하게 여기는 순간부터 문제가 생긴다.' : '데이트가 끝나고 각자 집에 가는 길, 둘 다 "오늘 좋았는데 뭔가 피곤하다"고 느낀다. 일지가 부딪히는 조합은 끌림과 피로가 같이 온다. 같이 사는 걸 결정하기 전에 여행을 먼저 가 봐야 한다.',
       p_bond: '한 사람이 이직·이사 같은 큰 결정을 앞두고 있다. 다른 사람이 "내 생각엔…"이라고 말을 꺼낸다. ' + (C.yongsin.detail[0].have >= 30 || C.yongsin.detail[1].have >= 30 ? '그 말을 듣고 나면 머리가 맑아진다. 상대가 용신 기운을 채워 주는 사람이라 그렇다. 이 사람 옆에서 내린 결정은 대개 맞다.' : '그 말이 도움이 되지는 않는다. 나쁜 조언은 아닌데 내 것이 되지 않는다. 서로 채워 주는 기운이 약한 조합은 결정을 각자 해야 한다.'),
       p_money: (A.godCount.재성 + B.godCount.재성) === 0 ? '둘이 공동 통장을 만든다. 석 달 뒤 둘 다 잔고를 확인하지 않는다. 돈이 목표가 아닌 두 사람은 돈으로 싸우지 않지만, 어느 날 카드 대금 문자를 보고 동시에 놀란다.' : '한 사람이 "이거 투자하면 좋을 것 같아"라고 하고, 다른 사람은 "얼마나?"부터 묻는다. 보는 쪽과 안 보는 쪽이 갈리는 순간이다. ' + (C.relations.some(function (r) { return r.k === '파' || r.k === '해'; }) ? '파·해가 있는 조합은 이 대화가 세 번째쯤 반복될 때 판이 깨진다.' : '이 대화가 감정 싸움으로 안 가면 이 조합의 돈은 안전하다.'),
       p_biz: A.dmEl === B.dmEl ? '프로젝트 회의에서 둘이 같은 아이디어를 동시에 낸다. 처음엔 "우리 통했다"고 웃는데, 실행 단계에서 둘 다 기획만 하고 아무도 마감을 안 챈다. 일간 오행이 같은 조합의 전형적 장면이다.' : '한 사람이 판을 벌이고 다른 사람이 수습한다. 성과가 나면 벌인 쪽이 칭찬을 받고, 수습한 쪽은 "내가 없었으면…"이라고 속으로 생각한다. 역할 분담이 잘 된 조합일수록 공을 나누는 규칙이 필요하다.'
@@ -702,11 +702,6 @@
       case 'p_pastbond': L.push('- 같은 장면에서 같은 감정이 반복되면 멈추고 말하라: "이건 지금 일이 아니다." 그 한마디가 반복을 끊는다.'); L.push('- 위의 "각자의 숙제"를 한 문장으로 적어 서로 교환하라. 상대의 숙제를 대신 하려 하지 말고 자기 것만 하라.'); L.push('- 빚이 있는 관계라면 이기려 하지 말고 정리하는 쪽으로 방향을 잡아라. 정리는 끝내는 게 아니라 셈을 맞추는 것이다.'); break;
       default: L.push('- 가장 약한 ' + subs[0] + '(' + C.sub[subs[0]] + ')부터 손대라. 강점을 키우는 것보다 약점 하나를 막는 게 이 관계에선 빠르다.');
     }
-    L.push('', '**힘이 되는 말**');
-    var best = Object.keys(C.sub).sort(function (x, y) { return C.sub[y] - C.sub[x]; })[0];
-    L.push(C.total >= 65 ? '이 조합은 구조가 받쳐 준다. ' + best + ' ' + C.sub[best] + '점은 노력해서 얻은 게 아니라 타고난 궁합이다. 그 위에 규칙만 얹으면 오래 간다.'
-      : C.total >= 48 ? best + '이(가) ' + C.sub[best] + '점으로 이 관계의 기둥이다. 다른 게 흔들려도 이 기둥은 남는다. 여기서부터 다시 쌓으면 된다.'
-        : '점수가 낮아도 ' + best + '(' + C.sub[best] + ')은 살아 있다. 모든 관계가 모든 걸 채울 필요는 없다. 이 관계가 줄 수 있는 것 하나를 정확히 알면 그걸로 충분하다.');
     return L.join('\n');
   }
 
@@ -752,7 +747,11 @@
   global.Rules = {
     josa: josa,
     solo: function (R, id) { try { return SOLO[id] ? josa(SOLO[id](R) + '\n' + soloRemedy(R, id)) : ''; } catch (e) { return ''; } },
-    pair: function (A, B, C, id) { try { return PAIR[id] ? josa(PAIR[id](A, B, C) + '\n' + pairRemedy(A, B, C, id)) : ''; } catch (e) { return ''; } },
+    pair: function (A, B, C, id) { try {
+      var more = global.PairDetail ? global.PairDetail.text(A, B, C, id, lead(A, B, C)) : '';
+      if (!PAIR[id]) return josa(more);
+      return josa(PAIR[id](A, B, C) + (more ? '\n\n' + more : '') + '\n' + pairRemedy(A, B, C, id));
+    } catch (e) { return ''; } },
     group: function (list, G, id) { try { return GROUP[id] ? josa(GROUP[id](list, G) + '\n' + groupRemedy(list, G, id)) : ''; } catch (e) { return ''; } }
   };
 })(typeof window !== 'undefined' ? window : this);
