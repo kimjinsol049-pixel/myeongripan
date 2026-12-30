@@ -1,6 +1,6 @@
 /* ============================================================
    다른 세계의 나 — 로맨스 판타지·무협·조선·현대 판타지·판타지
-   앞에 등장인물을 한 번 소개하고, 그 뒤는 worldstory.js 의 장면을 이어 단편소설로 쓴다.
+   앞에 등장인물을 한 번 소개하고, 그 뒤는 worldstory.js(개인)와 pairstory.js(궁합·단체)의 장면을 이어 단편소설로 쓴다.
    월지 십신 → 직업 / 일간 오행 → 능력 / 용신 → 조력자 / 기신 → 적
    년간 → 어린 시절과 그것을 되받는 결말 / 많은 십신 → 몰락 / 강약 → 절정
    ============================================================ */
@@ -132,27 +132,30 @@
       var e = pick([R.dmEl, y.main, 0, 1, 2, 3, 4].map(function (v) { return { v: v }; }), usedEl).v;
       return { R: R, name: nm(R), god: j.v, from: j.from, job: d.job[j.v][0], rank: d.job[j.v][1], desc: d.job[j.v][2], elI: e, el: d.el[e] };
     });
-    // 조력자는 첫 사람의 용신, 적은 마지막 사람의 기신에서 온다
+    // 궁합과 단체에는 보는 사람 말고 아무도 넣지 않는다
+    if (list.length > 1) return { people: people };
+    // 조력자는 용신, 적은 기신에서 온다
     function side(noun, name, i) {
       for (var k = 0; k < 5; k++) { var x = (i + k) % 5; if (names.indexOf(name[x]) < 0) return { i: x, name: name[x], desc: noun[x] }; }
       return { i: i, name: name[i], desc: noun[i] };
     }
-    return { people: people, ally: side(d.ally, st.ally, list[0].yongsin.main), foe: side(d.foe, st.foe, list[list.length - 1].yongsin.gi) };
+    return { people: people, ally: side(d.ally, st.ally, list[0].yongsin.main), foe: side(d.foe, st.foe, list[0].yongsin.gi) };
   }
 
   function intro(C, w) {
     var out = ['**등장인물**'];
     C.people.forEach(function (c) { out.push(c.name + ' — ' + c.job + '. ' + W[w].rank + '은(는) ' + ida(c.rank) + '. ' + c.desc + '. ' + c.el + '.'); });
-    out.push(C.ally.name + ' — ' + C.ally.desc + '.', C.foe.name + ' — ' + C.foe.desc + '.');
+    if (C.ally) out.push(C.ally.name + ' — ' + C.ally.desc + '.', C.foe.name + ' — ' + C.foe.desc + '.');
     return out.join('\n\n');
   }
   function novel(C, w, scenes, o) {
-    o.a = C.ally.name; o.f = C.foe.name;
-    var pol = global.WorldStory[w].polite[C.ally.i];
+    if (C.ally) { o.a = C.ally.name; o.f = C.foe.name; }
+    var pol = C.ally && global.WorldStory[w].polite[C.ally.i];
     return intro(C, w) + '\n\n---\n\n' + scenes.map(function (t) {
       return fill(t.replace(/<([^|<>]*)\|([^<>]*)>/g, function (m, p, q) { return pol ? p : q; }), o);
     }).join('\n\n');
   }
+  function act(st, c) { return st.act[c.god].replace(/\{n\}/g, c.name); }
   function deed(st, c) { return st.deed[c.god].replace(/([.!?]) “/g, '$1\n\n“').replace(/” (?=[^“])/g, '”\n\n').replace(/\{n\}/g, c.name); }
 
   function solo(R, w) {
@@ -165,11 +168,11 @@
   function dmType(C) { var l = C.dm.label; return l === '천간합' ? 0 : l.indexOf('같은') === 0 ? 1 : l.indexOf('생') >= 0 ? 2 : 3; }
   function pair(A, B, Cm, w, ld) {
     if (w === 'past') return global.PastStory.pair(A, B, Cm, ld);
-    var st = global.WorldStory[w], P = st.pair, C = castAll([A, B], w);
+    var P = global.PairStory[w], C = castAll([A, B], w);
     var bad = Cm.relations.filter(function (r) { return r.w < 0; });
     var ci = bad.some(function (r) { return r.k === '충' || r.k === '천간충'; }) ? 0 : bad.length ? 1 : 2;
     return novel(C, w, [P.meet[dmType(Cm)], P.road, P.clash[ci], P.back,
-      deed(st, C.people[0]), st.link, deed(st, C.people[1]), st.turn, P.end[Cm.total >= 65 ? 0 : Cm.total >= 48 ? 1 : 2]],
+      act(P, C.people[0]), P.link, act(P, C.people[1]), P.after, P.end[Cm.total >= 65 ? 0 : Cm.total >= 48 ? 1 : 2]],
       { n: C.people[0].name, A: Cm.a, B: Cm.b, X: nm(ld[0]), Y: nm(ld[1]) });
   }
 
@@ -180,9 +183,9 @@
   }
   function group(list, G, w) {
     if (w === 'past') return global.PastStory.group(list, G, nm(leaderOf(list, G)));
-    var st = global.WorldStory[w], T = st.group, C = castAll(list, w), L = nm(leaderOf(list, G));
-    return novel(C, w, [T.open, T.mid, T.back].concat(C.people.map(function (c, i) { return (i === 1 ? st.link + '\n\n' : '') + deed(st, c); }), [st.turn, T.end[G.avg >= 55 ? 0 : 1]]),
-      { n: L, L: L, all: list.map(nm).join(', '), b1: G.best.a, b2: G.best.b, w1: G.worst.a, w2: G.worst.b });
+    var P = global.PairStory[w], T = P.group, C = castAll(list, w), L = nm(leaderOf(list, G));
+    return novel(C, w, [T.open, T.mid].concat(C.people.map(function (c) { return act(P, c); }), [T.after, T.end[G.avg >= 55 ? 0 : 1]]),
+      { n: list.length, L: L, all: list.map(nm).join(', '), b1: G.best.a, b2: G.best.b, w1: G.worst.a, w2: G.worst.b });
   }
 
   /** AI 프롬프트에 넣는 배역표 — 화면의 배역과 어긋나지 않게 한다 */
@@ -191,7 +194,7 @@
     var C = castAll(list, w);
     return '[' + W[w].name + ' 배역]\n' + C.people.map(function (c) {
       return '- ' + c.name + ': 직업 ' + c.job + ' / ' + W[w].rank + ' ' + c.rank + ' / 인물 ' + c.desc + ' / 능력 ' + c.el;
-    }).join('\n') + '\n- 조력자 ' + C.ally.name + ': ' + C.ally.desc + '\n- 적 ' + C.foe.name + ': ' + C.foe.desc;
+    }).join('\n') + (!C.ally ? '' : '\n- 조력자 ' + C.ally.name + ': ' + C.ally.desc + '\n- 적 ' + C.foe.name + ': ' + C.foe.desc);
   }
 
   global.Worlds = { ORDER: ORDER, name: function (w) { return W[w].name; }, solo: solo, pair: pair, group: group, castBrief: castBrief, castAll: castAll };
