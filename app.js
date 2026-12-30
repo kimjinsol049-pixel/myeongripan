@@ -1256,7 +1256,7 @@
       personaHTML(R, null) + '</section>');
 
     h.push('<section class="block"><div class="sec-head"><h2>해석</h2>' +
-      '<span class="note">신년운세 · 총평 · 심리 · 재물 · 금전 · 사업 · 직업 · 인연 · 연애결혼 · 전생 11개 항목</span></div>' +
+      '<span class="note">신년운세 · 총평 · 심리 · 재물 · 금전 · 사업 · 직업 · 인연 · 연애결혼 · 전생 · 다른 세계 이야기 16개 항목</span></div>' +
       '<div class="row-actions" style="margin-top:0">' +
       '<button class="btn" id="gen">' + (hasAll ? '해석 다시 생성' : '해석 생성하기') + '</button>' +
       '<button class="btn ghost" id="share">링크 공유</button>' +
@@ -1422,7 +1422,8 @@
     Rs.forEach(function (R, i) { R.nameRef = list[i].name; });
     var G = S.groupAnalyze(Rs);
     var many = list.length > 2;
-    var pairDefs = I.PAIR_SECTIONS;
+    // 셋 이상이면 다른 세계 이야기는 쌍마다 쓰지 않고 전체 종합에서 모두를 엮어 쓴다
+    var pairDefs = many ? I.PAIR_SECTIONS.filter(function (d) { return !d.world; }) : I.PAIR_SECTIONS;
     var pairBatches = many ? I.PAIR_BATCHES : I.PAIR_BATCHES_DEEP;
     var title = list.map(function (p) { return p.name; }).join(' · ');
 

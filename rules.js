@@ -251,7 +251,7 @@
   SOLO.bond = function (R) {
     var n = nm(R), b = R.godCount.비겁, i = R.godCount.인성;
     var lines = ['**사람이 붙는 방식**'];
-    if (R.shinsal.indexOf('천을귀인') >= 0) lines.push('천을귀인이 있다. 위기마다 도와주는 사람이 나타난다. 다만 그 도움은 늘 예상 밖의 사람에게서 온다.');
+    if (R.shinsal.indexOf('천을귀인') >= 0) lines.push('천을귀인이 있다. 위기마다 도와주는 사람이 나타난다. 그 도움은 늘 예상 밖의 사람에게서 온다.');
     if (b >= 2) lines.push('비겁이 ' + b + '개. 친구·동료는 많은데 그 사람들이 ' + n + '의 시간과 돈을 가져간다. 관계가 넓을수록 가난해진다.');
     else if (b === 0) lines.push('비겁이 없다. 옆에 서는 동료가 없어 외롭지만, 나눌 경쟁자도 없다. 혼자 결정하는 게 익숙하다.');
     if (i >= 3) lines.push('인성이 많아 윗사람·스승·어른 인연이 두텁다. 동년배보다 나이 든 사람과 맞는다.');
@@ -733,6 +733,13 @@
     '이(가)': ['이', '가'], '은(는)': ['은', '는'], '을(를)': ['을', '를'],
     '과(와)': ['과', '와'], '아(야)': ['아', '야'], '이다': ['이다', '다']
   };
+  /** 궁합 글의 'A→B' 를 실제 이름으로 바꾼다. 단체는 줄 안의 '이름 ↔ 이름' 을 따른다 */
+  function named(t, a, b) {
+    return t.split('\n').map(function (l) {
+      var m = a ? [0, a, b] : l.match(/(?:^|: |\s)([^\s:]+) ↔ ([^\s:]+)/);
+      return m ? l.replace(/A→B/g, m[1] + '→' + m[2]).replace(/B→A/g, m[2] + '→' + m[1]) : l;
+    }).join('\n');
+  }
   function josa(s) {
     return String(s).replace(/(.)(이\(가\)|은\(는\)|을\(를\)|과\(와\)|아\(야\)|으로\(로\))/g, function (m, ch, tag) {
       var code = ch.charCodeAt(0);
@@ -746,12 +753,18 @@
   /* ---------- 공개 ---------- */
   global.Rules = {
     josa: josa,
-    solo: function (R, id) { try { return SOLO[id] ? josa(SOLO[id](R) + '\n' + soloRemedy(R, id)) : ''; } catch (e) { return ''; } },
-    pair: function (A, B, C, id) { try {
-      var more = global.PairDetail ? global.PairDetail.text(A, B, C, id, lead(A, B, C)) : '';
-      if (!PAIR[id]) return josa(more);
-      return josa(PAIR[id](A, B, C) + (more ? '\n\n' + more : '') + '\n' + pairRemedy(A, B, C, id));
+    solo: function (R, id) { try {
+      if (id.indexOf('w_') === 0) return josa(global.Worlds.solo(R, id.slice(2)));
+      if (!SOLO[id]) return '';
+      var more = global.SoloDetail ? global.SoloDetail.text(R, id) : '';
+      return josa(SOLO[id](R) + (more ? '\n\n' + more : '') + '\n' + soloRemedy(R, id));
     } catch (e) { return ''; } },
-    group: function (list, G, id) { try { return GROUP[id] ? josa(GROUP[id](list, G) + '\n' + groupRemedy(list, G, id)) : ''; } catch (e) { return ''; } }
+    pair: function (A, B, C, id) { try {
+      if (id.indexOf('pw_') === 0) return josa(global.Worlds.pair(A, B, C, id.slice(3), lead(A, B, C)));
+      var more = global.PairDetail ? global.PairDetail.text(A, B, C, id, lead(A, B, C)) : '';
+      if (!PAIR[id]) return named(josa(more), C.a, C.b);
+      return named(josa(PAIR[id](A, B, C) + (more ? '\n\n' + more : '') + '\n' + pairRemedy(A, B, C, id)), C.a, C.b);
+    } catch (e) { return ''; } },
+    group: function (list, G, id) { try { if (id.indexOf('gw_') === 0) return josa(global.Worlds.group(list, G, id.slice(3))); return GROUP[id] ? named(josa(GROUP[id](list, G) + '\n' + groupRemedy(list, G, id))) : ''; } catch (e) { return ''; } }
   };
 })(typeof window !== 'undefined' ? window : this);
