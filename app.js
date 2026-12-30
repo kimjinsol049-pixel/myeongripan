@@ -49,6 +49,15 @@
   }
 
   /* ---------- 이름 + 일간 이모지 ---------- */
+  /** 삭제 확인. claude.ai 안에서는 confirm 이 막혀 있어 4초 안에 한 번 더 누르게 한다 */
+  function askDelete(btn, msg) {
+    if (!(window.claude && window.claude.use)) return confirm(msg);
+    if (btn.dataset.sure) return true;
+    btn.dataset.sure = '1';
+    setTimeout(function () { delete btn.dataset.sure; }, 4000);
+    toast(msg + ' 한 번 더 누르면 지웁니다.');
+    return false;
+  }
   function nameTag(p, R) {
     if (!R) { try { R = computeOf(p); } catch (e) { R = null; } }
     var name = esc(p.name || '');
@@ -743,7 +752,7 @@
       b.onclick = function (e) {
         e.stopPropagation();
         var p = people.find(function (x) { return x.id === b.dataset.del; });
-        if (!confirm((p ? p.name : '이 사람') + '을(를) 삭제합니다. 저장된 해석도 함께 지워집니다.')) return;
+        if (!askDelete(b, (p ? p.name : '이 사람') + '을(를) 삭제합니다. 저장된 해석도 함께 지워집니다.')) return;
         people = people.filter(function (x) { return x.id !== b.dataset.del; });
         delete soloStore[b.dataset.del];
         save(K.people, people); save(K.solo, soloStore);
@@ -767,7 +776,7 @@
     app.querySelectorAll('[data-delmatch]').forEach(function (b) {
       b.onclick = function (e) {
         e.stopPropagation();
-        if (!confirm('이 궁합 기록을 삭제합니다.')) return;
+        if (!askDelete(b, '이 궁합 기록을 삭제합니다.')) return;
         matchStore = matchStore.filter(function (x) { return x.id !== b.dataset.delmatch; });
         save(K.match, matchStore); render();
       };
