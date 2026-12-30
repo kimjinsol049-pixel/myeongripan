@@ -159,19 +159,21 @@
   function deed(st, c) { return st.deed[c.god].replace(/([.!?]) “/g, '$1\n\n“').replace(/” (?=[^“])/g, '”\n\n').replace(/\{n\}/g, c.name); }
 
   function solo(R, w) {
+    if (w === 'love') return global.LoveStory.solo(R);
     if (w === 'past') return global.PastStory.solo(R);
     var st = global.WorldStory[w], C = castAll([R], w), c = C.people[0];
-    return novel(C, w, [st.open[g(R.pillars[0].stemGod)], st.start, st.flee, st.help[C.ally.i], st.face + '\n\n' + st.threat[C.foe.i], st.after,
+    return novel(C, w, [st.open[g(R.pillars[0].stemGod)], st.start, st.flee, st.help[C.ally.i], global.LongScene.solo[w], st.face + '\n\n' + st.threat[C.foe.i], st.after,
       st.fall[top(R)], st.dark, st.brink[level(R)], deed(st, c), st.turn, st.save, st.end[g(R.pillars[0].stemGod)]], { n: c.name });
   }
 
   function dmType(C) { var l = C.dm.label; return l === '천간합' ? 0 : l.indexOf('같은') === 0 ? 1 : l.indexOf('생') >= 0 ? 2 : 3; }
   function pair(A, B, Cm, w, ld) {
+    if (w === 'love') return global.LoveStory.pair(A, B, Cm, ld);
     if (w === 'past') return global.PastStory.pair(A, B, Cm, ld);
     var P = global.PairStory[w], C = castAll([A, B], w);
     var bad = Cm.relations.filter(function (r) { return r.w < 0; });
     var ci = bad.some(function (r) { return r.k === '충' || r.k === '천간충'; }) ? 0 : bad.length ? 1 : 2;
-    return novel(C, w, [P.meet[dmType(Cm)], P.road, P.clash[ci], P.back,
+    return novel(C, w, [P.meet[dmType(Cm)], P.road, global.LongScene.pair[w], P.clash[ci], P.back,
       act(P, C.people[0]), P.link, act(P, C.people[1]), P.after, P.end[Cm.total >= 65 ? 0 : Cm.total >= 48 ? 1 : 2]],
       { n: C.people[0].name, A: Cm.a, B: Cm.b, X: nm(ld[0]), Y: nm(ld[1]) });
   }
@@ -184,12 +186,13 @@
   function group(list, G, w) {
     if (w === 'past') return global.PastStory.group(list, G, nm(leaderOf(list, G)));
     var P = global.PairStory[w], T = P.group, C = castAll(list, w), L = nm(leaderOf(list, G));
-    return novel(C, w, [T.open, T.mid].concat(C.people.map(function (c) { return act(P, c); }), [T.after, T.end[G.avg >= 55 ? 0 : 1]]),
+    return novel(C, w, [T.open, T.mid].concat(C.people.map(function (c) { return act(P, c); }), [global.LongScene.group[w], T.after, T.end[G.avg >= 55 ? 0 : 1]]),
       { n: list.length, L: L, all: list.map(nm).join(', '), b1: G.best.a, b2: G.best.b, w1: G.worst.a, w2: G.worst.b });
   }
 
   /** AI 프롬프트에 넣는 배역표 — 화면의 배역과 어긋나지 않게 한다 */
   function castBrief(list, w) {
+    if (w === 'love') return global.LoveStory.castBrief(list);
     if (w === 'past') return global.PastStory.castBrief(list);
     var C = castAll(list, w);
     return '[' + W[w].name + ' 배역]\n' + C.people.map(function (c) {

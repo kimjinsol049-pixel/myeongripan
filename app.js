@@ -1256,7 +1256,7 @@
       personaHTML(R, null) + '</section>');
 
     h.push('<section class="block"><div class="sec-head"><h2>해석</h2>' +
-      '<span class="note">신년운세 · 총평 · 심리 · 재물 · 금전 · 사업 · 직업 · 인연 · 연애결혼 · 전생 · 다른 세계 이야기 17개 항목</span></div>' +
+      '<span class="note">신년운세 · 총평 · 심리 · 재물 · 금전 · 사업 · 직업 · 인연 · 연애결혼 · 전생 · 사랑 이야기 · 다른 세계 이야기 18개 항목</span></div>' +
       '<div class="row-actions" style="margin-top:0">' +
       '<button class="btn" id="gen">' + (hasAll ? '해석 다시 생성' : '해석 생성하기') + '</button>' +
       '<button class="btn ghost" id="share">링크 공유</button>' +

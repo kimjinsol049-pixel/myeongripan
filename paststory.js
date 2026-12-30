@@ -151,7 +151,7 @@
 
   function solo(R) {
     var L = LIFE[top(R)], P = cast([R]), o = { n: nm(R), m: L.mate[0] === nm(R) ? '이름 모를 이' : L.mate[0] };
-    return intro(P, [o.m, L.mate[1]]) + [STAGE[R.pillars[2].stage] || STAGE.건록, L.body, AGAIN[R.yongsin.main], L.now]
+    return intro(P, [o.m, L.mate[1]]) + [STAGE[R.pillars[2].stage] || STAGE.건록, global.LongScene.past.solo, L.body, AGAIN[R.yongsin.main], L.now]
       .map(function (t) { return fill(t, o); }).join('\n\n');
   }
   /** 일주끼리의 합충만 본다. 여덟 글자를 다 보면 합과 충이 거의 늘 함께 있어 모든 쌍이 같은 인연이 된다 */
@@ -164,12 +164,12 @@
     var P = cast([A, B]), k = kindOf(C), x = ld[0] === B ? 1 : 0;
     var road = A.shinsal.indexOf('역마') >= 0 || B.shinsal.indexOf('역마') >= 0;
     var o = { A: C.a, B: C.b, ia: P[0].item, ib: P[1].item, X: P[x].name, Y: P[1 - x].name, ix: P[x].item, iy: P[1 - x].item };
-    return intro(P) + (k === '새 인연' ? [] : [MEET[road ? 1 : 0]]).concat([BOND[k].body, '아주 오랜 시간이 흘렀다. ' + BOND[k].now])
+    return intro(P) + (k === '새 인연' ? [] : [MEET[road ? 1 : 0], global.LongScene.past.pair]).concat([BOND[k].body, '아주 오랜 시간이 흘렀다. ' + BOND[k].now])
       .map(function (t) { return fill(t, o); }).join('\n\n');
   }
   function group(list, G, L) {
     var P = cast(list), o = { L: L, all: list.map(nm).join(', '), b1: G.best.a, b2: G.best.b, w1: G.worst.a, w2: G.worst.b };
-    return intro(P) + [TOWN.open, TOWN.mid].concat(P.map(function (c) { return ACT[c.j].replace(/\{n\}/g, c.name); }), [TOWN.after, '아주 오랜 시간이 흘렀다. ' + TOWN.end])
+    return intro(P) + [TOWN.open, TOWN.mid].concat(P.map(function (c) { return ACT[c.j].replace(/\{n\}/g, c.name); }), [global.LongScene.past.group, TOWN.after, '아주 오랜 시간이 흘렀다. ' + TOWN.end])
       .map(function (t) { return fill(t, o); }).join('\n\n');
   }
   function brief(list) {
