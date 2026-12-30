@@ -156,6 +156,7 @@
   function deed(st, c) { return st.deed[c.god].replace(/([.!?]) “/g, '$1\n\n“').replace(/” (?=[^“])/g, '”\n\n').replace(/\{n\}/g, c.name); }
 
   function solo(R, w) {
+    if (w === 'past') return global.PastStory.solo(R);
     var st = global.WorldStory[w], C = castAll([R], w), c = C.people[0];
     return novel(C, w, [st.open[g(R.pillars[0].stemGod)], st.start, st.flee, st.help[C.ally.i], st.face + '\n\n' + st.threat[C.foe.i], st.after,
       st.fall[top(R)], st.dark, st.brink[level(R)], deed(st, c), st.turn, st.save, st.end[g(R.pillars[0].stemGod)]], { n: c.name });
@@ -163,6 +164,7 @@
 
   function dmType(C) { var l = C.dm.label; return l === '천간합' ? 0 : l.indexOf('같은') === 0 ? 1 : l.indexOf('생') >= 0 ? 2 : 3; }
   function pair(A, B, Cm, w, ld) {
+    if (w === 'past') return global.PastStory.pair(A, B, Cm, ld);
     var st = global.WorldStory[w], P = st.pair, C = castAll([A, B], w);
     var bad = Cm.relations.filter(function (r) { return r.w < 0; });
     var ci = bad.some(function (r) { return r.k === '충' || r.k === '천간충'; }) ? 0 : bad.length ? 1 : 2;
@@ -177,6 +179,7 @@
     return (rest.length ? rest : list.slice()).sort(function (x, y) { return (y.godCount.관성 * 10 + y.strength.pct / 10) - (x.godCount.관성 * 10 + x.strength.pct / 10); })[0];
   }
   function group(list, G, w) {
+    if (w === 'past') return global.PastStory.group(list, G, nm(leaderOf(list, G)));
     var st = global.WorldStory[w], T = st.group, C = castAll(list, w), L = nm(leaderOf(list, G));
     return novel(C, w, [T.open, T.mid, T.back].concat(C.people.map(function (c, i) { return (i === 1 ? st.link + '\n\n' : '') + deed(st, c); }), [st.turn, T.end[G.avg >= 55 ? 0 : 1]]),
       { n: L, L: L, all: list.map(nm).join(', '), b1: G.best.a, b2: G.best.b, w1: G.worst.a, w2: G.worst.b });
@@ -184,6 +187,7 @@
 
   /** AI 프롬프트에 넣는 배역표 — 화면의 배역과 어긋나지 않게 한다 */
   function castBrief(list, w) {
+    if (w === 'past') return global.PastStory.castBrief(list);
     var C = castAll(list, w);
     return '[' + W[w].name + ' 배역]\n' + C.people.map(function (c) {
       return '- ' + c.name + ': 직업 ' + c.job + ' / ' + W[w].rank + ' ' + c.rank + ' / 인물 ' + c.desc + ' / 능력 ' + c.el;

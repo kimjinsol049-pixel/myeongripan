@@ -170,6 +170,7 @@
     { id: 'love', title: '연애·결혼운', el: 1 },
     { id: 'past', title: '전생의 모습', el: 4 },
     { id: 'pastbond', title: '전생의 인연', el: 4 },
+    { id: 'w_past', title: '전생 이야기', el: 4, world: 'past' },
     { id: 'w_rofan', title: '로맨스 판타지 속의 나', el: 1, world: 'rofan' },
     { id: 'w_murim', title: '무협 속의 나', el: 3, world: 'murim' },
     { id: 'w_joseon', title: '조선시대 속의 나', el: 2, world: 'joseon' },
@@ -206,6 +207,7 @@
     { id: 'p_pastlife', title: '전생의 모습', el: 4 },
     { id: 'p_pastbond', title: '전생의 인연', el: 4 },
     { id: 'p_verdict', title: '결론과 사용법', el: 3 },
+    { id: 'pw_past', title: '전생 이야기', el: 4, world: 'past' },
     { id: 'pw_rofan', title: '로맨스 판타지 속의 두 사람', el: 1, world: 'rofan' },
     { id: 'pw_murim', title: '무협 속의 두 사람', el: 3, world: 'murim' },
     { id: 'pw_joseon', title: '조선시대 속의 두 사람', el: 2, world: 'joseon' },
@@ -259,6 +261,7 @@
 
   /* ---------- 다른 세계 이야기 ---------- */
   var WORLD_KEY = {
+    past: '이름 모를 옛 나라의 전생. 어린 시절부터 그 생의 마지막까지를 쓰고, 끝은 이번 생에서 다시 만나는 짧은 현대 장면으로 맺는다. 지니던 물건이나 그때 나눈 말이 이번 생의 장면에서 다시 나온다. 능력이나 마법은 없다. 배역에 적힌 인연의 성격을 바꾸지 마라',
     rofan: '황실, 귀족 가문, 신전, 사교계가 얽힌 로맨스 판타지 세계',
     murim: '정파, 사파, 마교, 세가가 맞서는 강호. 어느 파에 속하는지와 그 파를 택한 까닭, 대표 무공의 이름을 반드시 쓴다',
     joseon: '조선시대. 양반, 중인, 상민, 천민 가운데 어느 계급인지와 그 계급 때문에 막히는 일, 넘어서는 방법을 반드시 쓴다',
@@ -302,7 +305,8 @@
       '다음 ' + secs.length + '개 항목을 순서대로 써라. 각 항목은 "## 제목"으로 시작한다.', ''];
     secs.forEach(function (s) {
       p.push('## ' + s.title);
-      p.push(s.world ? worldSpec('pair', s.world, [A, B]) : PAIR_SPEC[s.id]);
+      p.push(s.world ? worldSpec('pair', s.world, [A, B]) : PAIR_SPEC[s.id] +
+        (/^p_past/.test(s.id) ? ' 이 인연의 성격은 일주끼리의 합충으로 정해져 있다: ' + global.PastStory.kindOf(C) + '. 이 판정을 바꾸지 마라.' : ''));
       p.push('');
     });
     p.push('궁합에서는 "**힘이 되는 말**" 블록을 어느 항목에도 쓰지 마라. 위로와 격려 문장도 쓰지 마라.');
@@ -320,6 +324,7 @@
     { id: 'g_team', title: '팀으로 굴릴 때 각자의 역할', el: 0 },
     { id: 'g_drive', title: '이 팀이 굴러가는 방향', el: 3 },
     { id: 'g_risk', title: '뇌관과 운영 규칙', el: 4 },
+    { id: 'gw_past', title: '전생 이야기', el: 4, world: 'past' },
     { id: 'gw_rofan', title: '로맨스 판타지 속의 우리', el: 1, world: 'rofan' },
     { id: 'gw_murim', title: '무협 속의 우리', el: 3, world: 'murim' },
     { id: 'gw_joseon', title: '조선시대 속의 우리', el: 2, world: 'joseon' },
@@ -436,6 +441,7 @@
       ['biz', 'job'],
       ['bond', 'love'],
       ['past', 'pastbond'],
+      ['w_past'],
       ['w_rofan'],
       ['w_murim'],
       ['w_joseon'],
@@ -457,6 +463,7 @@
       ['p_bond', 'p_money'],
       ['p_biz', 'p_verdict'],
       ['p_pastlife', 'p_pastbond'],
+      ['pw_past'],
       ['pw_rofan'],
       ['pw_murim'],
       ['pw_joseon'],
@@ -467,6 +474,7 @@
       ['g_field', 'g_map'],
       ['g_love', 'g_team'],
       ['g_drive', 'g_risk'],
+      ['gw_past'],
       ['gw_rofan'],
       ['gw_murim'],
       ['gw_joseon'],
