@@ -933,6 +933,9 @@
     leapMonthsOf: leapMonthsOf, lunarMonthSize: lunarMonthSize,
     solarTermJD: solarTermJD, sunLongitude: sunLongitude, newMoonJD: newMoonJD,
     jdn: jdn, fromJDN: fromJDN, tenGod: tenGod, gz: gz, gzKo: gzKo,
-    isDST: isDST, kstOffset: kstOffset
+    isDST: isDST, kstOffset: kstOffset,
+    yukhap: yukhap, samhapInfo: samhapInfo, branchChung: branchChung,
+    branchHyeong: branchHyeong, branchHae: branchHae, branchPa: branchPa,
+    CHEONEUL: CHEONEUL, MUNCHANG: MUNCHANG
   };
 })(typeof window !== 'undefined' ? window : this);

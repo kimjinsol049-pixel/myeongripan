@@ -114,6 +114,15 @@
       ' (' + cur.age + '세부터) — 천간 ' + S.tenGod(R.dm, cur.s) + ', 지지 본기 ' +
       S.tenGod(R.dm, S.HIDDEN[cur.b][S.HIDDEN[cur.b].length - 1][0]));
 
+    if (global.NewYear) {
+      var N = global.NewYear.of(R);
+      L.push('');
+      L.push('[' + N.year + '년 신년운세 — 화면에 이미 보여 준 값. 어긋나게 말하지 말 것]');
+      L.push('세운 ' + N.gz + '(천간 ' + N.gods[0] + ', 지지 ' + N.gods[1] + ') · 총운 ' + N.total + '점 · ' + N.tone);
+      L.push('분야 순위: ' + N.rank.map(function (a) { return a.title + ' ' + a.score; }).join(' > '));
+      L.push('좋은 달: ' + N.best.map(function (m) { return m.m; }).join(', ') +
+        ' / 조심할 달: ' + N.care.map(function (m) { return m.m; }).join(', '));
+    }
     if (global.Persona) {
       var P = global.Persona.of(R);
       L.push('');

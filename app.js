@@ -1233,11 +1233,14 @@
       '<p class="mono" style="font-size:14px">' + esc(personLabel(person)) +
       (R.unknownTime ? ' <span class="notime">시각모름</span>' : '') +
       ' · ' + R.active.map(function (q) { return S.gz(q.s, q.b); }).join(' ') +
-      (R.unknownTime ? ' <span style="color:var(--fg-3)">+ 시주 없음</span>' : '') + '</p></div>');
+      (R.unknownTime ? ' <span style="color:var(--fg-3)">+ 시주 없음</span>' : '') + '</p>' +
+      '<div class="row-actions"><button type="button" class="btn" id="toNY">' + NewYear.targetYear() + '년 신년운세 보기</button></div></div>');
 
     h.push('<section class="block">' +
       (R.unknownTime ? unknownTimeNote(null) : '') +
       plateHTML(R) + panelsHTML(R) + GL.sectionHTML() + '</section>');
+
+    h.push(newYearHTML(R));
 
     h.push('<section class="block"><div class="sec-head"><h2>올해 · 연애 · 건강 · 첫인상 · 외모</h2>' +
       '<span class="note">계산에서 바로 나온 값입니다. 재미로 보세요</span></div>' +
@@ -1267,6 +1270,7 @@
     app.innerHTML = h.join('');
 
     wireShinsal(R);
+    $('#toNY').onclick = function () { $('#newyear').scrollIntoView({ behavior: 'smooth' }); };
     if (!readOnly) $('#home').onclick = function () { go('home'); };
     $('#gen').onclick = function () { generate(true); };
     $('#share').onclick = function () { shareUI('solo', { person: person, store: store }); };
@@ -1725,6 +1729,35 @@
         '개를 하나씩 길게 쓰고' + (many ? ' 마지막에 ' + list.length + '명 전체를 종합합니다.' : ' 끝냅니다.') +
         ' 한 쌍만 먼저 보려면 카드의 “이 쌍만 생성”을 누르세요.</span></div>'), pel.nextSibling);
     });
+  }
+
+  /* ---------- 신년운세 ---------- */
+  function newYearHTML(R) {
+    var N = NewYear.of(R);
+    function li(x) { return '<li>' + esc(x) + '</li>'; }
+    function chip(m) {
+      return '<span class="mchip"><b>' + esc(m.m) + '</b><i>' + esc(m.gz) + '</i><em>' + esc(m.tags.join(', ')) + '</em></span>';
+    }
+    return '<section class="block" id="newyear"><div class="sec-head"><h2>' + N.year + '년 신년운세</h2>' +
+      '<span class="note">' + esc(N.gz + ' ' + N.ko + '년 · ' + N.animal + '띠 해 · ' + N.start + ' 입춘부터') + '</span></div>' +
+      '<div class="pz-grid">' +
+      '<div class="pz pz-wide"><h4>총운 <span class="hscore">' + N.total + '점 · ' + esc(N.grade) + '</span></h4>' +
+      '<p class="ny-top">가장 우세한 운은 <b>' + esc(N.top.title) + '</b>, 그다음은 <b>' + esc(N.rank[1].title) + '</b></p>' +
+      '<p>' + esc(N.tone) + ' 가장 챙겨야 할 쪽은 ' + esc(N.low.title) + '이다.</p>' +
+      '<ul>' + [N.first, N.second, N.daewoon].map(li).join('') + '</ul>' +
+      (N.signs.length ? '<div class="chips ny-signs">' + N.signs.map(function (s) {
+        return '<span class="chip ' + (s.good > 0 ? 'good' : s.good < 0 ? 'bad' : 'gold') + '">' + esc(s.t) + '</span>';
+      }).join('') + '</div>' : '') + '</div>' +
+      N.rank.map(function (a, i) {
+        return '<div class="pz"><h4>' + (i + 1) + '. ' + esc(a.title) + ' <span class="hscore">' + a.score + '점 · ' + esc(a.grade) + '</span></h4>' +
+          '<div class="gauge"><i style="width:' + a.score + '%;background:' + scoreColor(a.score) + '"></i></div>' +
+          '<ul>' + a.lines.map(li).join('') + '</ul>' +
+          (a.why.length ? '<p class="pz-tip">근거 — ' + esc(a.why.join(' · ')) + '</p>' : '') + '</div>';
+      }).join('') +
+      '<div class="pz pz-wide"><h4>좋은 달</h4><div class="pz-months">' + N.best.map(chip).join('') + '</div>' +
+      '<h4 class="ny-care">조심할 달</h4><div class="pz-months bad">' + N.care.map(chip).join('') + '</div>' +
+      '<p class="pz-tip">달은 절기 기준이라 매달 4~8일쯤 바뀝니다. 점수는 이 사주 안에서 견주어 본 값입니다. 재미로 보세요.</p></div>' +
+      '</div></section>';
   }
 
   /* ---------- 캐릭터 (올해 연애·스타일·건강·이미지·옷·동물) ---------- */

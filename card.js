@@ -423,6 +423,28 @@
     return out;
   }
 
+  /* 신년운세 — 화면(newYearHTML)과 같은 값 */
+  function newYearParts(R) {
+    if (!global.NewYear) return [];
+    var N = global.NewYear.of(R);
+    var out = [{ t: 'gap', h: 14 }, { t: 'eyebrow', s: N.year + '년 신년운세 · ' + N.gz }];
+    function head(s) { out.push({ t: 'p', s: s, bold: true, color: C.gold, size: 24, lh: 38, after: 4 }); }
+    function li(s) { out.push({ t: 'p', s: s, bullet: true, size: 22, lh: 34, after: 2 }); }
+    function mon(m) { return m.m + '(' + m.gz + ', ' + m.tags.join('·') + ')'; }
+    head('총운 ' + N.total + '점 · ' + N.grade);
+    li('가장 우세한 운은 ' + N.top.title + ', 그다음은 ' + N.rank[1].title + '. ' + N.tone + ' 가장 챙겨야 할 쪽은 ' + N.low.title + '이다.');
+    [N.first, N.second, N.daewoon].forEach(li);
+    if (N.signs.length) li('드는 기운 — ' + N.signs.map(function (s) { return s.t; }).join(', '));
+    N.rank.forEach(function (a, i) {
+      head((i + 1) + '. ' + a.title + ' ' + a.score + '점 · ' + a.grade);
+      a.lines.forEach(li);
+    });
+    head('좋은 달 · 조심할 달');
+    li('좋은 달 — ' + N.best.map(mon).join(', '));
+    li('조심할 달 — ' + N.care.map(mon).join(', '));
+    return out;
+  }
+
   /* 캐릭터 — 올해·연애·건강·첫인상·외모·이미지·옷·동물.
      화면에 있는 값은 저장한 이미지에도 그대로 있어야 한다. */
   function personaParts(R) {
@@ -512,6 +534,7 @@
       }
       parts = parts.concat(shinsalParts(R));
       parts.push({ t: 'gap', h: 10 }, { t: 'rule' });
+      parts = parts.concat(newYearParts(R));
       parts = parts.concat(personaParts(R));
       parts.push({ t: 'gap', h: 10 }, { t: 'rule' });
       (defs || []).forEach(function (d) {

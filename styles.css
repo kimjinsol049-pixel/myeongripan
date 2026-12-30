@@ -678,6 +678,16 @@ body.locked { overflow: hidden; }
 .mchip i { font-family: var(--hanja); font-style: normal; font-size: 13px; color: var(--fg-2); }
 .mchip em { font-style: normal; font-size: 11px; color: var(--fg-3); }
 
+/* ===== 신년운세 ===== */
+#newyear { scroll-margin-top: 60px; word-break: keep-all; }
+.pz .ny-top { font-family: var(--serif); font-size: 19px; color: var(--fg); }
+.pz .ny-top b { color: var(--gold); }
+.pz .gauge { margin: 0 0 10px; }
+.ny-signs { margin-top: 12px; }
+.pz .ny-care { margin: 18px 0 0; }
+.pz-months.bad .mchip { border-color: color-mix(in srgb, var(--bad) 40%, var(--line)); background: color-mix(in srgb, var(--bad) 7%, transparent); }
+.pz-months.bad .mchip b { color: var(--bad); }
+
 /* ===== 재미로 보는 순위 ===== */
 .fun-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
 .fun-card { border: 1px solid var(--line); border-radius: 6px; background: var(--bg-2); padding: 15px 16px; }
